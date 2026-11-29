@@ -5,7 +5,7 @@
   <p>
     <a href="https://github.com/HonestLiu/ShiYe/stargazers"><img src="https://img.shields.io/github/stars/HonestLiu/ShiYe?style=flat-square&amp;label=Stars&amp;color=5865f2" alt="GitHub Stars"></a>
     <a href="https://github.com/HonestLiu/ShiYe/releases"><img src="https://img.shields.io/github/v/release/HonestLiu/ShiYe?style=flat-square&amp;label=Release&amp;color=5865f2" alt="最新 Release"></a>
-    <a href="https://github.com/HonestLiu/ShiYe/actions/workflows/desktop-release.yml"><img src="https://img.shields.io/github/actions/workflow/status/HonestLiu/ShiYe/desktop-release.yml?style=flat-square&amp;label=Build" alt="客户端构建状态"></a>
+    <a href="https://github.com/HonestLiu/ShiYe/actions/workflows/docker.yml"><img src="https://img.shields.io/github/actions/workflow/status/HonestLiu/ShiYe/docker.yml?style=flat-square&amp;label=Build" alt="客户端构建状态"></a>
     <img src="https://img.shields.io/badge/status-preview-5865f2?style=flat-square" alt="预览版">
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-5865f2?style=flat-square" alt="支持平台">
   </p>
