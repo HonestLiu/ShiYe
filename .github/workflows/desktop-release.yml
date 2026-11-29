@@ -2,8 +2,14 @@ name: Build and release desktop client
 
 on:
   push:
-    tags: ['v*']
+    branches: [main, master]
+    tags: ['v*', '[0-9]*']
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Existing tag to build and publish (leave empty for artifacts only)'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -31,6 +37,8 @@ jobs:
         working-directory: desktop-client
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -74,6 +82,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
       - name: Package browser extension
         run: cd exporter-extension && zip -qr ../shiye-browser-extension.zip . -x 'README.md' '.*' '*/.*'
       - uses: actions/upload-artifact@v4
@@ -83,7 +93,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
     needs: [build, extension]
     runs-on: ubuntu-latest
     permissions:
@@ -95,6 +105,7 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
           files: release-assets/*
           fail_on_unmatched_files: true
           generate_release_notes: true
