@@ -104,6 +104,7 @@ fn handle_stream(stream: &mut (impl Read + Write), root: &Path, app: &tauri::App
         };
         let before_reading = crate::reading::revision(&root);
         let hello = req["action"] == "hello";
+        #[cfg(target_os = "macos")]
         let inspect_policy = req["includePolicy"] == true;
         let inspect_connections = req["includeConnections"] == true;
         let mut value = {
@@ -629,7 +630,7 @@ mod tests {
     }
 }
 
-fn atomic_write(path: &Path, bytes: &[u8], executable: bool) -> Result<()> {
+fn atomic_write(path: &Path, bytes: &[u8], _executable: bool) -> Result<()> {
     let temp = path.with_extension(format!("{}.tmp", uuid::Uuid::new_v4()));
     let result = (|| -> Result<()> {
         let mut f = fs::OpenOptions::new()
@@ -638,12 +639,13 @@ fn atomic_write(path: &Path, bytes: &[u8], executable: bool) -> Result<()> {
             .open(&temp)
             .map_err(err)?;
         f.write_all(bytes).map_err(err)?;
+        drop(f);
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
             fs::set_permissions(
                 &temp,
-                fs::Permissions::from_mode(if executable { 0o700 } else { 0o600 }),
+                fs::Permissions::from_mode(if _executable { 0o700 } else { 0o600 }),
             )
             .map_err(err)?;
         }
@@ -653,4 +655,20 @@ fn atomic_write(path: &Path, bytes: &[u8], executable: bool) -> Result<()> {
         let _ = fs::remove_file(temp);
     }
     result
+}
+
+#[cfg(test)]
+mod atomic_write_tests {
+    use super::*;
+
+    #[test]
+    fn creates_and_replaces_existing_file() {
+        let root = std::env::temp_dir().join(format!("reader-atomic-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&root).unwrap();
+        let path = root.join("host.json");
+        atomic_write(&path, b"first", false).unwrap();
+        atomic_write(&path, b"second", false).unwrap();
+        assert_eq!(fs::read(path).unwrap(), b"second");
+        fs::remove_dir_all(root).unwrap();
+    }
 }

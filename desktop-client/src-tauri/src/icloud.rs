@@ -14,11 +14,11 @@ pub static LOCK: Mutex<()> = Mutex::new(());
 fn hash(v: &[u8]) -> String {
     format!("{:x}", Sha256::digest(v))
 }
-fn download(p: &Path) {
+fn download(_p: &Path) {
     #[cfg(target_os = "macos")]
     {
         use objc2_foundation::{NSFileManager, NSString, NSURL};
-        let u = NSURL::fileURLWithPath(&NSString::from_str(&p.to_string_lossy()));
+        let u = NSURL::fileURLWithPath(&NSString::from_str(&_p.to_string_lossy()));
         let _ = NSFileManager::defaultManager().startDownloadingUbiquitousItemAtURL_error(&u);
     }
 }

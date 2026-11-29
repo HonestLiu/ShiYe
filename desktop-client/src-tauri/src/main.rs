@@ -358,6 +358,7 @@ async fn print_pdf(
     let temporary = library::root().join("incoming").join(format!("pdf-{key}"));
     fs::create_dir(&temporary).map_err(err)?;
     let continuous = temporary.clone();
+    #[cfg(target_os = "macos")]
     let output = continuous.clone();
     let (sender, receiver) = std::sync::mpsc::channel();
     let sender = Mutex::new(Some(sender));
@@ -378,13 +379,15 @@ async fn print_pdf(
         let Some(tx) = sender.lock().ok().and_then(|mut s| s.take()) else {
             return;
         };
+        #[cfg(target_os = "macos")]
         let output = output.clone();
+        #[cfg(target_os = "macos")]
         let cuts = cuts.clone();
-        let _ = view.with_webview(move |webview| {
+        let _ = view.with_webview(move |_webview| {
             #[cfg(target_os = "macos")]
             unsafe {
                 capture_pages(
-                    webview.inner().cast(),
+                    _webview.inner().cast(),
                     std::sync::Arc::new(cuts),
                     width,
                     0,
@@ -508,8 +511,8 @@ fn main() {
  if library::pending_exports(&root).ok().and_then(|v|v.as_array().map(|a|!a.is_empty())).unwrap_or(false){service::ensure_worker(app.handle()).map_err(std::io::Error::other)?;}
  Ok(())})
  .on_window_event(|w,event|{if ["main","settings"].contains(&w.label()){if let tauri::WindowEvent::Destroyed=event{let _=service::apply_policy_excluding(w.app_handle(),w.label());}}})
- .invoke_handler(tauri::generate_handler![command,load_archive_bytes,print_pdf]).build(tauri::generate_context!()).expect("Failed to start reader").run(|app,event|{
+ .invoke_handler(tauri::generate_handler![command,load_archive_bytes,print_pdf]).build(tauri::generate_context!()).expect("Failed to start reader").run(|_app,event|{
  if let tauri::RunEvent::ExitRequested{code:None,ref api,..}=event{api.prevent_exit();}
- #[cfg(target_os="macos")] if let tauri::RunEvent::Reopen{..}=event{let _=service::show_main(app);}
+ #[cfg(target_os="macos")] if let tauri::RunEvent::Reopen{..}=event{let _=service::show_main(_app);}
  });
 }

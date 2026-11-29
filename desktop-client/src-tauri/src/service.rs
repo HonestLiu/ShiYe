@@ -29,12 +29,13 @@ pub fn dock_visible(lightweight: bool, has_windows: bool) -> bool {
 pub fn apply_policy(app: &tauri::AppHandle) -> Result<()> {
     apply_policy_excluding(app, "")
 }
-pub fn apply_policy_excluding(app: &tauri::AppHandle, closed: &str) -> Result<()> {
+pub fn apply_policy_excluding(_app: &tauri::AppHandle, _closed: &str) -> Result<()> {
+    #[cfg(target_os = "macos")]
     let windows = ["main", "settings"]
         .iter()
-        .any(|name| *name != closed && app.get_webview_window(name).is_some());
+        .any(|name| *name != _closed && _app.get_webview_window(name).is_some());
     #[cfg(target_os = "macos")]
-    app.set_activation_policy(
+    _app.set_activation_policy(
         if dock_visible(settings(&library::root())["lightweight"] == true, windows) {
             tauri::ActivationPolicy::Regular
         } else {
@@ -165,9 +166,11 @@ pub fn tray(app: &tauri::AppHandle) -> Result<()> {
 /// Native accelerator also works while focus is inside the script-disabled source frame.
 pub fn reading_menu(app: &tauri::AppHandle) -> Result<()> {
     use tauri::{
-        menu::{Menu, MenuItem, MenuItemKind, Submenu},
+        menu::{Menu, MenuItem, Submenu},
         Emitter,
     };
+    #[cfg(target_os = "macos")]
+    use tauri::menu::MenuItemKind;
     let menu = Menu::default(app).map_err(err)?;
     let settings =
         MenuItem::with_id(app, "app-settings", "设置…", true, Some("CmdOrCtrl+,")).map_err(err)?;

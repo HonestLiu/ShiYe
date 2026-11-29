@@ -112,7 +112,7 @@ mod tests {
         library::update(&root,&b,&json!({"trashed":true})).unwrap();
         assert_eq!(purge(&root,&json!({"all":true})).unwrap()["count"],1);
         assert_eq!(db.query_row("SELECT count(*) FROM reading_pages",[],|r|r.get::<_,i64>(0)).unwrap(),0);
-        assert_eq!(purge(&root,&json!({"all":true})).unwrap()["count"],0);fs::remove_dir_all(root).unwrap();
+        assert_eq!(purge(&root,&json!({"all":true})).unwrap()["count"],0);drop(db);fs::remove_dir_all(root).unwrap();
     }
     #[test]
     fn refuses_busy_and_mixed_batches_then_recovers_interrupted_moves() {
@@ -121,6 +121,6 @@ mod tests {
         let db=library::db(&root).unwrap();db.execute("INSERT INTO exports(id,item_id,filename,status) VALUES(?1,?2,'x','queued')",params![Uuid::new_v4().to_string(),a]).unwrap();assert!(purge(&root,&json!({"ids":[a]})).is_err());
         let stage=root.join("deleting/interrupted");fs::create_dir_all(&stage).unwrap();fs::rename(library::item_dir(&root,&a).unwrap(),stage.join(&a)).unwrap();recover(&root).unwrap();assert!(library::load(&root,&a).is_ok());
         assert!(purge(&root,&json!({"ids":["../../wrong"]})).is_err());
-        let orphan=Uuid::new_v4().to_string();fs::create_dir_all(root.join("deleting/committed").join(&orphan)).unwrap();recover(&root).unwrap();assert!(!root.join("deleting/committed").exists());fs::remove_dir_all(root).unwrap();
+        let orphan=Uuid::new_v4().to_string();fs::create_dir_all(root.join("deleting/committed").join(&orphan)).unwrap();recover(&root).unwrap();assert!(!root.join("deleting/committed").exists());drop(db);fs::remove_dir_all(root).unwrap();
     }
 }
