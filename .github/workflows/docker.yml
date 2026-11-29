@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Existing tag to build and publish (leave empty for artifacts only)'
+        description: 'Existing tag to publish (leave empty for an automatic preview release)'
         required: false
         type: string
 
@@ -165,7 +165,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+    if: github.event_name != 'pull_request'
     needs: [build, extension]
     runs-on: ubuntu-latest
     permissions:
@@ -177,7 +177,9 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          tag_name: ${{ inputs.release_tag || (github.ref_type == 'tag' && github.ref_name) || format('preview-{0}', github.run_number) }}
+          target_commitish: ${{ github.sha }}
+          prerelease: ${{ github.ref_type != 'tag' && !inputs.release_tag }}
           files: release-assets/*
           fail_on_unmatched_files: true
           generate_release_notes: true

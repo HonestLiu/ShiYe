@@ -383,6 +383,6 @@ ChatGPT 对话收藏支持阅读态选区高亮与批注，记录使用对话来
 
 ## GitHub Release 构建
 
-推送到 `main` 或 `master` 时，工作流会构建服务端和桌面客户端，生成 macOS Apple Silicon DMG、Windows x64 NSIS 安装包和 Linux x64 DEB，并与浏览器扩展 ZIP 一起保存在 Actions 运行的 Artifacts 中。推送以数字或 `v` 开头的标签时，同一批产物还会上传到对应的 GitHub Release。也可手动运行“Build and release ShiYe”工作流：留空 `release_tag` 仅生成 Artifacts；填写已有标签则检出该标签、构建并发布到对应 Release。扩展 ZIP 解压后可在浏览器开发者模式中作为解压的扩展加载。
+推送到 `main` 或 `master` 时，工作流会构建服务端和桌面客户端，生成 macOS Apple Silicon DMG、Windows x64 NSIS 安装包和 Linux x64 DEB，并与浏览器扩展 ZIP 一起保存在 Actions Artifacts 和自动创建的 `preview-运行编号` 预发布 Release 中。推送以数字或 `v` 开头的标签时，产物会上传到对应的正式 Release。也可手动运行“Build and release ShiYe”工作流：留空 `release_tag` 创建预发布；填写已有标签则检出该标签、构建并发布到对应 Release。只有全部客户端构建及扩展打包成功后才会发布。扩展 ZIP 解压后可在浏览器开发者模式中作为解压的扩展加载。
 
 Windows 和 Linux 安装包为预览构建：原生 PDF 导出仅支持 macOS。浏览器连接默认配置 Google Chrome：先在 Chrome 中以开发者模式加载扩展，再将扩展 ID 填入客户端的浏览器连接设置。Linux 请先打开一次 Chrome；Windows 为当前用户注册 Native Messaging 主机。安装包未使用发行证书签名，macOS 安装包未公证；各平台的安装与使用仍需实机验收。
