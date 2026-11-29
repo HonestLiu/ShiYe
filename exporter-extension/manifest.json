@@ -45,6 +45,7 @@
         "https://chat.openai.com/*"
       ],
       "js": [
+        "i18n.js",
         "bootstrap.js",
         "snapshot-adapter.js",
         "capture.js",

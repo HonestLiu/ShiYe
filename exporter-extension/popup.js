@@ -9,7 +9,7 @@ $('#connection').onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL
 for (const input of document.querySelectorAll('#chat-tools select,#chat-tools input')) input.onchange = save;
 void ArchiveCore.preferences().then(prefs => { $('#range').value = prefs.selectType; $('#range').dispatchEvent(new Event('change')); $('#format').value = prefs.format; $('#format').dispatchEvent(new Event('change')); $('#display').checked = prefs.displayBtns; });
 
-const siteFiles = ['capture-ui.js', 'webpage-prepare.js', 'webpage-ui.js', 'reading-model.js', 'reading-anchors.js', 'reading-editor.js', 'webpage-notes.js'];
+const siteFiles = ['i18n.js', 'capture-ui.js', 'webpage-prepare.js', 'webpage-ui.js', 'reading-model.js', 'reading-anchors.js', 'reading-editor.js', 'webpage-notes.js'];
 async function registerSite() {
     const scripts = await chrome.scripting.getRegisteredContentScripts({ ids: [siteScriptId] });
     if (!scripts.length) await chrome.scripting.registerContentScripts([{ id: siteScriptId, matches: [new URL(currentOrigin).protocol + '//' + new URL(currentOrigin).hostname + '/*'], js: siteFiles, runAt: 'document_idle', persistAcrossSessions: true }]);

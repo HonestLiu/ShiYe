@@ -1,48 +1,51 @@
-# 拾页 · 稍后读
+<div align="center">
+  <img src="desktop-client/src-tauri/icons/128x128@2x.png" width="120" alt="ShiYe app icon">
+  <h1>ShiYe</h1>
+  <p><strong>Keep the things worth reading on your own shelf.</strong></p>
+  <p>
+    <a href="https://github.com/HonestLiu/ShiYe/stargazers"><img src="https://img.shields.io/github/stars/HonestLiu/ShiYe?style=flat-square&amp;label=Stars&amp;color=5865f2" alt="GitHub stars"></a>
+    <a href="https://github.com/HonestLiu/ShiYe/releases"><img src="https://img.shields.io/github/v/release/HonestLiu/ShiYe?style=flat-square&amp;label=Release&amp;color=5865f2" alt="Latest release"></a>
+    <a href="https://github.com/HonestLiu/ShiYe/actions/workflows/desktop-release.yml"><img src="https://img.shields.io/github/actions/workflow/status/HonestLiu/ShiYe/desktop-release.yml?style=flat-square&amp;label=Build" alt="Desktop build status"></a>
+    <img src="https://img.shields.io/badge/status-preview-5865f2?style=flat-square" alt="Preview status">
+    <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-5865f2?style=flat-square" alt="Platforms: macOS, Windows, Linux">
+  </p>
+  <p>English · <a href="README.zh-CN.md">简体中文</a></p>
+</div>
 
-拾页是一款以本地内容库为核心的稍后读软件：在浏览器里保存值得再读的网页、ChatGPT 对话和摘录，在 macOS 客户端中离线阅读、整理、标注并导出。浏览器扩展负责采集和网页交互，桌面客户端负责管理本地收藏与阅读；内容保存在自己的设备上，不依赖拾页云账户。
+ShiYe is a local-first read-it-later app for web pages, articles, and ChatGPT conversations. Save something when you find it, then read, organize, annotate, and export it when you have time. Your library lives on your own device, and no ShiYe account is required.
 
-| 组件 | 当前版本 | 用途 |
-| --- | --- | --- |
-| [浏览器扩展](exporter-extension/README.md) | 1.10.3 | 网页快照、正文剪藏、划词标注与笔记、ChatGPT 对话导入和 PDF 导出 |
-| [macOS 客户端](desktop-client/README.md) | 0.16.9 预览版 | 本地内容库、离线阅读、搜索整理、阅读标注、备份与导出 |
-| [旧版 PDF 服务](local-pdf-server/README.md) | 可选 | 自托管的 ChatGPT PDF 导出与管理后台，属于兼容保留的独立工具 |
+[Download](https://github.com/HonestLiu/ShiYe/releases) · [Getting started](#getting-started) · [User guide (Chinese)](docs/getting-started.md) · [Desktop docs (Chinese)](desktop-client/README.md) · [Extension docs (Chinese)](exporter-extension/README.md)
 
-## 开始使用
+![Preview of the ShiYe library](desktop-client/previews/workspace-library.png)
 
-当前桌面安装包面向 **macOS 13+、Apple Silicon（arm64）**。尚无 Windows/Linux 客户端发行包；预览版使用本地 ad-hoc 签名，未经过 Apple 开发者证书签名和公证。安装与配对步骤详见[客户端指南](desktop-client/README.md#安装与首次连接)。
+<sub>Interface preview shown with sample articles in a simulated browser environment.</sub>
 
-1. 安装并打开“拾页”客户端。
-2. 在 Chrome、Edge 等 Chromium 浏览器加载本仓库的 `exporter-extension/` 文件夹作为未打包扩展。
-3. 打开客户端“设置 → 浏览器连接”，按客户端指南完成一次扩展 ID 配对。
-4. 在普通网页打开拾页入口保存网页；在 ChatGPT 页面选择消息后点击“存到拾页”。
+## What you can do
 
-浏览器网页收藏直接通过扩展与本机客户端通信。阅读收藏、标注和笔记不需要启动 Python 服务或连接远程服务器。客户端也能独立管理已有内容；浏览器扩展中的标注和笔记可按需与客户端手动同步。
+- **Save pages for later.** Keep both a page snapshot and a distraction-free article view for offline reading.
+- **Keep conversations.** Select ChatGPT messages and save them to your library for later reference.
+- **Find your way back.** Organize with folders, tags, search, stars, and reading progress.
+- **Make it yours.** Highlight text, add annotations and notes, and edit article content.
+- **Take your work with you.** Export HTML, Markdown, TXT, and JSON, or back up your library. PDF export is also available on macOS.
 
-## 可以做什么
+## Getting started
 
-- **保存网页稍后读**：保存包含样式和资源的离线网页快照，同时生成去除导航干扰的正文剪藏；阅读时可在两种版本间切换。
-- **收藏 ChatGPT 对话**：选择需要保留的消息并存入客户端，也可导出为 PDF、HTML、Markdown、TXT、JSON 等格式。
-- **离线阅读与整理**：本地搜索、收藏夹、标签、备注、星标、已读状态、阅读进度、批量整理及可恢复回收站。
-- **标注与笔记**：对网页文字高亮、添加批注和摘录，记录整页笔记；在浏览器与客户端之间手动合并记录。
-- **编辑与导出**：编辑正文剪藏，导出单篇或批量 PDF、HTML、Markdown、TXT、归档 JSON，并备份或恢复本地内容库。
+1. Download the desktop app for your computer and the browser extension from [Releases](https://github.com/HonestLiu/ShiYe/releases).
+2. Install and open the app. Unzip the extension and load the extracted folder in your browser's extension manager with developer mode enabled.
+3. In the extension settings, choose **English** under **Interface language**, then copy the extension ID under **ShiYe desktop app**. In the desktop app, open **Settings → Browser connection**, paste the ID, and connect. The desktop app interface is currently in Chinese.
+4. Open a page you want to keep and save it with the extension. Find it later in the ShiYe library.
 
-采集结果取决于来源网页：折叠内容需要先展开；虚拟列表、受保护资源和动态媒体可能无法完整保存。视频/音频作为静态预览保存，不复制流媒体。浏览器与客户端之间的标注同步是手动本地连接，不是实时云同步。更多功能边界、隐私与数据目录见[扩展指南](exporter-extension/README.md)和[客户端指南](desktop-client/README.md)。
+The app is in preview. The macOS build targets Apple Silicon; Chrome connections on Windows and Linux still need testing on real devices. Native PDF export currently supports macOS only. See the [user guide (Chinese)](docs/getting-started.md) for installation details and platform requirements.
 
-## 项目结构
+## Your library, on your terms
 
-| 路径 | 内容 |
-| --- | --- |
-| `exporter-extension/` | 拾页浏览器扩展源码、资源与扩展说明 |
-| `desktop-client/` | Tauri 2 / Rust / SQLite macOS 客户端 |
-| `local-pdf-server/` | 兼容保留的本地 PDF 服务和 Web 管理后台 |
-| `deploy/`、`Dockerfile`、`compose.yaml` | 旧版 PDF 服务的 Linux / Docker 自托管部署 |
-| `docs/` | 阅读器方案、进度与功能参考 |
+Your saved content and reading records stay in your local library; reading and organizing them does not require a remote service. You can export and back up your data, and optionally enable iCloud Drive sync on macOS.
 
-## 开发
+Capture depends on the source page. Expand the content you want to keep before saving; dynamic media and protected resources may not be captured completely. See the [desktop](desktop-client/README.md) and [extension](exporter-extension/README.md) documentation for details (Chinese).
 
-桌面客户端开发需要 Rust、Xcode 命令行工具和 Node/npm。构建、打包及检查命令见[客户端开发说明](desktop-client/README.md#构建与检查)。扩展的安装、功能和验证边界见[扩展说明](exporter-extension/README.md)。
+## Documentation
 
-## 旧版 PDF 服务
-
-仓库早期以 ChatGPT 对话 PDF 导出服务为主。相关 Python 服务、Web 后台与 Docker 部署仍保留，可单独使用；它们不是稍后读客户端的运行依赖。若需要在服务器上自托管该服务，请看[部署指南](deploy/README.md)。
+- [User guide](docs/getting-started.md) — installation, pairing, and platform support (Chinese)
+- [Desktop client](desktop-client/README.md) — features, data management, development, and builds (Chinese)
+- [Browser extension](exporter-extension/README.md) — capture, annotations, and settings (Chinese)
+- [Legacy PDF server](local-pdf-server/README.md) · [Self-hosting](deploy/README.md) — a separate compatibility tool, not required for the read-it-later app (Chinese)

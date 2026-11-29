@@ -6,7 +6,7 @@ import './background.js';
 globalThis.ShiyeWebPageBackground = { handleWebPage };
 globalThis.ShiyeReadingBackground = { handleReading, autoSyncReading };
 const readingFiles = [
-  'capture-ui.js','webpage-prepare.js',
+  'i18n.js', 'capture-ui.js','webpage-prepare.js',
   'webpage-ui.js',
   'reading-model.js',
   'reading-anchors.js',

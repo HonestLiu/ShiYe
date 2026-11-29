@@ -161,3 +161,7 @@ ChatGPT 与普通网页使用相同尺寸的贴边按钮，共享左右位置与
 验证：`node exporter-extension/verify-reading-sync.mjs`；`node desktop-client/scripts/check-native-reading-sync.mjs`（需先打包客户端，使用独立临时数据目录）。
 
 1.10.3：修复未知动作误入PDF服务路径检查，重新生成CRX包。重新加载扩展后关闭旧笔记页并重新打开，避免旧页面与后台版本不一致。
+
+## 界面语言
+
+在插件设置的 **Language / 语言** 中选择简体中文或 English。设置保存在当前浏览器；网页已经打开时请刷新页面，以加载对应语言。当前已覆盖扩展弹窗、设置页和网页保存面板的主要固定文本；对话选择器、笔记界面、动态状态与错误提示仍有中文，桌面客户端也尚未国际化。

@@ -464,7 +464,7 @@ async fn print_pdf(
 }
 
 fn main() {
-    if std::env::args().any(|s| s == "--native-host") {
+    if std::env::args().any(|s| s == "--native-host" || s.starts_with("chrome-extension://")) {
         if let Err(error) = bridge::native_host() {
             let _ = bridge::write_frame(&mut std::io::stdout(), &json!({"error":error}));
         }
@@ -502,7 +502,7 @@ fn main() {
  reading_input::install(app.handle());
  service::tray(app.handle()).map_err(std::io::Error::other)?;
  service::reading_menu(app.handle()).map_err(std::io::Error::other)?;
- #[cfg(unix)] bridge::serve(root.clone(),app.handle().clone()).map_err(std::io::Error::other)?;
+ bridge::serve(root.clone(),app.handle().clone()).map_err(std::io::Error::other)?;
  let background=std::env::args().any(|s|s=="--background");
  if service::opens_on_launch(&root,background){service::show_main(app.handle()).map_err(std::io::Error::other)?;}
  if library::pending_exports(&root).ok().and_then(|v|v.as_array().map(|a|!a.is_empty())).unwrap_or(false){service::ensure_worker(app.handle()).map_err(std::io::Error::other)?;}
@@ -510,6 +510,6 @@ fn main() {
  .on_window_event(|w,event|{if ["main","settings"].contains(&w.label()){if let tauri::WindowEvent::Destroyed=event{let _=service::apply_policy_excluding(w.app_handle(),w.label());}}})
  .invoke_handler(tauri::generate_handler![command,load_archive_bytes,print_pdf]).build(tauri::generate_context!()).expect("Failed to start reader").run(|app,event|{
  if let tauri::RunEvent::ExitRequested{code:None,ref api,..}=event{api.prevent_exit();}
- if let tauri::RunEvent::Reopen{..}=event{let _=service::show_main(app);}
+ #[cfg(target_os="macos")] if let tauri::RunEvent::Reopen{..}=event{let _=service::show_main(app);}
  });
 }

@@ -259,7 +259,7 @@ export async function handleReading(message, sender, context) {
     await chrome.scripting.executeScript({
       target: { tabId: sender.tab.id },
       files: [
-        'capture-ui.js', 'webpage-prepare.js',
+        'i18n.js', 'capture-ui.js', 'webpage-prepare.js',
         'webpage-ui.js',
         'reading-model.js',
         'reading-anchors.js',

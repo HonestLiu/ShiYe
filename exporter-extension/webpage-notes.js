@@ -18,6 +18,7 @@
   box.innerHTML =
     '<section id="shiye-notes-panel" popover="auto" aria-labelledby="notes-heading" style="position:fixed;inset:20px 20px 20px auto;margin:0;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;border:1px solid #d7e1d6;border-radius:16px;padding:22px;background:#fffdf8;color:#253b33;box-shadow:0 15px 65px #1b352731;font:13px/1.7 system-ui"><header><div><span class="eyebrow">留下一点自己的思考</span><h2 id="notes-heading">标注与笔记</h2></div><button class="close" popovertarget="shiye-notes-panel" popovertargetaction="hide" aria-label="关闭笔记面板">×</button></header><p class="site"></p><div data-editor></div><p class="notes-status" role="status" aria-live="polite"></p></section><div id="shiye-selection" popover="manual" style="position:fixed;inset:auto;margin:0;border:1px solid #d7e1d6;border-radius:10px;padding:6px;background:#fffdf8;color:#253b33;box-shadow:0 5px 25px #1b352731;font:12px system-ui"><button data-copy aria-live="polite">复制</button><button data-highlight>高亮</button><button data-note>批注</button><button data-clip>收藏选区</button><button data-translate>翻译</button><button data-dismiss aria-label="关闭划词工具">×</button></div>';
   root.append(box);
+  globalThis.ShiyeI18n?.observe(root);
   document.documentElement.append(host);
   const $ = (s) => root.querySelector(s),
     panel = $('#shiye-notes-panel'),

@@ -2,7 +2,7 @@
 
 Tauri 2 + Rust + SQLite，使用 macOS WKWebView 阅读和生成矢量 PDF，不查找或启动外部 Chrome，不需要用户安装 Python、Node、Pandoc 或 TeX。
 
-这是可安装的预览版本，当前安装包面向 **macOS 13+ Apple Silicon（arm64）**。尚未提供 Windows/Linux 发行包，采用本地 ad-hoc 签名，未进行 Apple 开发者证书签名与公证，不能当作已完成公开发行验收的正式版本。
+这是可安装的预览版本，当前安装包面向 **macOS 13+ Apple Silicon（arm64）**。Windows/Linux 提供预览构建，macOS 采用本地 ad-hoc 签名，未进行 Apple 开发者证书签名与公证，不能当作已完成公开发行验收的正式版本。
 
 通用网页每次收藏会同时保存两个版本，可在阅读区切换：原貌快照保留来源布局与图标尺寸，并按原始视口缩放；正文剪藏去除导航/侧栏，以适合阅读的排版展示正文、图片和代码。需要搭配扩展1.9.0。HTML/PDF导出使用当前版本，完整JSON和内容库备份保留全部版本。正文识别失败时保留原貌并显示原因。已有快照可获得阅读侧修复，但采集时丢失的样式需要重新收藏。
 
@@ -193,7 +193,7 @@ READER_BROWSER=webkit npm run check:reading
 1. 人工安装应用并注册真实扩展 ID；关闭客户端后从浏览器保存，确认自动唤起、实际接收、重复保存和错误恢复。
 2. 在真实客户端中阅读长对话、导出 PDF，核对公式、中文字体、代码末尾、长图分页与阅读进度。
 3. 人工核对 PDF 目录与书签跳转，验证整库备份恢复和异常关闭。
-4. 再进入 Windows WebView2 适配、资源拆分去重、自动更新与发布签名。
+4. 继续 Windows/Linux 实机验收、PDF 适配、资源拆分去重、自动更新与发布签名。
 
 标注检查：`node scripts/check-annotations.mjs <archive.json>`（可用`READER_BROWSER=webkit`），本机命令为模拟；真实隔离客户端与Native Host用`node scripts/check-reading-service.mjs <archive.json>`验证独立笔记、归档合并、删除和重启持久化。
 
@@ -380,3 +380,9 @@ ChatGPT 对话收藏支持阅读态选区高亮与批注，记录使用对话来
 正文编辑器显示来源批注的彩色下划线，适配深色模式；点击完成时保存并返回阅读，保留草稿暂存和保存失败保护。
 
 阅读笔记库新增“删除本页笔记”，支持列表右键删除；删除仅清除对应网址的高亮、批注和整页笔记，保留网页收藏。配合插件1.10.2，支持多浏览器双向同步和删除记录同步。插件删除时会主动尝试同步；连接期间约15秒检查更新，离线修改待重连后合并。插件笔记库提供“同步全部”入口。
+
+## GitHub Release 构建
+
+推送 `v` 前缀的标签会构建 macOS Apple Silicon DMG、Windows x64 NSIS 安装包和 Linux x64 DEB，并将它们与浏览器扩展 ZIP 一起上传到对应的 GitHub Release。也可手动运行工作流并在 Actions 下载构建产物；手动运行不会发布 Release。扩展 ZIP 解压后可在浏览器开发者模式中作为解压的扩展加载。
+
+Windows 和 Linux 安装包为预览构建：原生 PDF 导出仅支持 macOS。浏览器连接默认配置 Google Chrome：先在 Chrome 中以开发者模式加载扩展，再将扩展 ID 填入客户端的浏览器连接设置。Linux 请先打开一次 Chrome；Windows 为当前用户注册 Native Messaging 主机。安装包未使用发行证书签名，macOS 安装包未公证；各平台的安装与使用仍需实机验收。

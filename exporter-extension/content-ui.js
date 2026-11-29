@@ -35,6 +35,7 @@
     <footer><div class="summary"><input type="checkbox" aria-label="全选消息" id="archive-all"><span class="count">0/0</span><button data-action="expand">展开</button><button data-action="reverse" class="icon" aria-label="最新消息在前" title="最新消息在前" aria-pressed="false">⇅</button><button data-action="settings" class="icon settings" aria-label="导出设置" title="导出设置">⚙</button></div>
     <div class="actions"><button data-action="close" class="cancel">取消</button><button data-action="save-client" title="保存原貌到拾页客户端">存到拾页</button><button data-action="format" aria-haspopup="menu">MD ▾</button><button data-action="export" class="primary" disabled>导出</button></div><p class="status" role="status" aria-live="polite"></p></footer>`;
   root.append(panel);
+  globalThis.ShiyeI18n?.observe(root);
   const state={active:true,prefs:{...C.defaults},conversation:{messages:[]},selected:new Set(),expanded:new Set(),open:false,loading:false,busy:false,last:null,href:location.href,revision:0,dialog:null};
   const find=s=>root.querySelector(s);
   const persist=async patch=>{state.prefs={...state.prefs,...patch};try{await C.savePreferences(patch);}catch(error){message(error.message);}};

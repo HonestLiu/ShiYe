@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 
 <head>
+    <script src="i18n.js" defer></script>
     <meta charset="utf-8">
     <link rel="stylesheet" href="ui.css">
     <script src="core.js" defer></script>
@@ -16,8 +17,8 @@
     <main>
         <section id="web-page" hidden>
             <p class="popup-kicker">当前网页</p>
-            <h1 id="web-title"></h1>
-            <p id="web-origin"></p><button id="open-page" class="primary" disabled>保存当前网页</button><label
+            <h1 id="web-title" data-i18n-skip></h1>
+            <p id="web-origin" data-i18n-skip></p><button id="open-page" class="primary" disabled>保存当前网页</button><label
                 class="check"><input id="pin-site" type="checkbox" disabled>在此网站自动显示保存入口</label>
             <p class="popup-hint">同时保存网页原貌与正文，随时离线阅读。</p>
             <p class="permission-hint">已启用全站采集权限，普通网页自动显示贴边入口。</p>
@@ -41,6 +42,6 @@
             id="chat-link" href="https://chatgpt.com/" target="_blank" rel="noreferrer">打开 ChatGPT 网站 ↗</a>
         <p id="status" role="status"></p>
     </main>
-</body>
+<script src="i18n-page.js" defer></script></body>
 
 </html>
