@@ -22,7 +22,7 @@ jobs:
       matrix:
         include:
           - platform: macos-arm64
-            os: macos-14
+            os: macos-15
             bundles: dmg
           - platform: windows-x64
             os: windows-latest
