@@ -63,7 +63,7 @@ export.example.com {
 
 ## 插件连接独立服务器
 
-1. 在扩展管理页重新加载新版 `local-extension`，刷新 ChatGPT 页面。
+1. 在扩展管理页加载或重新加载 `exporter-extension`，刷新 ChatGPT 页面。
 2. 打开插件弹窗中的“服务设置”，或 PDF 导出窗口中的“配置服务器连接”。
 3. 在“服务器连接”填写 `https://export.example.com` 和 `.env` 中的访问令牌。
 4. 点击“保存并连接”，允许浏览器访问所填服务器域名，再刷新 ChatGPT 页面。

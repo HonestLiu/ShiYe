@@ -90,7 +90,7 @@ const context = vm.createContext({ console, URL, Request, Response, Blob, FormDa
     return { status: 200, text: JSON.stringify({ errcode: 0, url: `http://127.0.0.1:8765/api/file/${hash}.png` }) };
   } } }
 });
-vm.runInContext(fs.readFileSync(path.join(here, '../local-extension/bridge.js'), 'utf8'), context);
+vm.runInContext(fs.readFileSync(path.join(here, 'extension-bridge.js'), 'utf8'), context);
 const bridge = context.LocalExporter;
 function toMarkdown(node) {
   if (node.nodeName === '#text') return node.value;

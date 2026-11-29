@@ -4,7 +4,7 @@
 
 4.1 新增长对话支持：优先捕获网页节点，自动滚动收集虚拟列表；确实未挂载的消息使用会话正文补全并由 Chromium 排版。大载荷分块上传，默认总量 256 MiB，渲染时限 600 秒。升级需安装 `package-lock.json` 中新增的 Markdown/KaTeX 依赖，再重启服务、重新加载扩展和刷新聊天页。详见根目录“长对话导出”。
 
-在原版 `6.13.2_0` 的基础上构建独立副本 `local-extension`，原版文件保持不变。PDF、图片、账号状态、用量、配置、设置备份与反馈均使用本机服务；Markdown、TXT、CSV、JSON 和剪贴板继续由浏览器生成。无需原开发商的服务器、登录或订阅。
+当前使用独立的 [拾页浏览器扩展](../exporter-extension/README.md)连接此服务。PDF 和资源由本机服务处理，其他格式可由扩展生成。旧版扩展副本及其生成工具已移除。
 
 网页原貌模式使用本机 Python 3、Node.js、现有 Chrome/Chromium 和 playwright-core。当前机器已找到 Node、Google Chrome 和已有的 playwright-core 1.58.2，无需重新下载浏览器。Pandoc 模式使用 Pandoc 3.13、XeLaTeX 和 macOS 系统字体。
 
@@ -52,7 +52,7 @@ node local-pdf-server/verify-heading-navigation.mjs
 ### 升级步骤
 
 1. 停止旧服务，再双击 start.command 启动新版；健康接口应返回 version:4 和 supportsWebDocument:true。
-2. 在扩展管理页重新加载同一个 local-extension 目录；浏览器如提示静态资源访问权限，按提示启用更新后的扩展。
+2. 在扩展管理页重新加载 exporter-extension 目录；浏览器如提示静态资源访问权限，按提示启用更新后的扩展。
 3. 刷新 ChatGPT 页面，选中消息，打开 PDF 对话框，选择“网页原貌（推荐）”。
 
 ### 依赖与启动诊断
@@ -75,31 +75,15 @@ python3 local-pdf-server/verify-chromium.py
 
 快照检查覆盖选中消息隔离、原图位置、样式去重、字体和 blob 图片内嵌、控件和脚本清理、未加载消息报错。渲染边界检查覆盖字体/图片等待、原色背景、屏幕媒体、页宽缩放、浏览器沙箱、禁止页面脚本与网络、失败后快照恢复；测试用 mock 标识浏览器边界，不冒充实际渲染成功。
 
-## 从第一版升级（历史说明）
-
-1. 在原服务终端按 Control+C 停止旧服务，重新双击 `start.command`。
-2. 在浏览器 `chrome://extensions` 找到已加载的本地版，点“重新加载”。不要删除再安装，浏览器设置会保留。
-3. 刷新已有的 ChatGPT 页面，重新打开插件弹窗。
-4. 从插件“本地账户”进入本地管理页面，确认连接状态。PDF 导出现在会显示完整的设置窗口。
-
-需要重新生成副本时：
-
-```sh
-python3 local-pdf-server/prepare_extension.py --update
-```
-
-生成脚本校验补丁数量并在验证补丁匹配后更新生成目录。仅覆盖 `local-extension`，不会修改原版和服务数据。若后续原版升级，必须重新审查补丁。不要把 `local-extension` 目录改名，否则解压扩展的身份可能改变。
-
 ## 首次使用
 
 双击 `local-pdf-server/start.command`，或执行：
 
 ```sh
-cd /Users/lc/Develop/ChromeExt/ilmdofdhpnhffldihboadndccenlnfll
 ./local-pdf-server/start.command
 ```
 
-保持终端打开；服务只监听 `127.0.0.1:8765`。在 Chrome/Helium 的扩展页开启开发者模式，加载项目中的 `local-extension`；关闭原版，避免重复按钮。刷新 ChatGPT 页面后使用。
+保持终端打开；服务只监听 `127.0.0.1:8765`。在 Chromium 浏览器的扩展页开启开发者模式，加载项目中的 `exporter-extension`；关闭旧扩展，避免重复按钮。刷新 ChatGPT 页面后使用。
 
 ```sh
 curl http://127.0.0.1:8765/health
@@ -187,10 +171,9 @@ node local-pdf-server/verify-saved-html.mjs /absolute/path/to/saved-chat.html
 
 ```sh
 python3 local-pdf-server/verify.py
-node local-pdf-server/verify-extension.mjs
 ```
 
-后端检查直接运行真实 HTTP 处理器和 Pandoc/XeLaTeX，不监听端口；覆盖持久化资料/配置/反馈/偏好、图片上传与读取、任务重启恢复、中文公式代码表格及图片 PDF、深色 A5 横向、目录与分页、错误来源和路径拒绝。前端检查覆盖生成包语法、对话框保留、后台转发、图片本地化、遥测拦截、断线恢复与设置重同步、非法备份保护。
+后端检查直接运行真实 HTTP 处理器和 Pandoc/XeLaTeX，不监听端口；覆盖持久化资料/配置/反馈/偏好、图片上传与读取、任务重启恢复、中文公式代码表格及图片 PDF、深色 A5 横向、目录与分页、错误来源和路径拒绝。扩展检查请参阅[扩展文档](../exporter-extension/README.md)。
 
 样例位于 `output/pdf/local-export-demo.pdf` 与 `output/pdf/local-layout-demo.pdf`，排版示例已逐页检查。
 

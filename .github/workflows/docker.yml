@@ -35,12 +35,10 @@ jobs:
           --security-opt seccomp=./deploy/chromium-seccomp.json
           -v "$PWD/local-pdf-server/verify-deployment.py:/checks/verify-deployment.py:ro"
           exporter:test python3 /checks/verify-deployment.py --server-dir /app
-      - name: Verify generated extension
-        run: |
-          python3 local-pdf-server/prepare_extension.py --update
-          node local-pdf-server/verify-extension.mjs
+      - name: Verify extension language settings
+        run: node exporter-extension/verify-i18n.mjs
       - name: Package unpacked extension
-        run: cd local-extension && zip -qr ../chatgpt-exporter-extension.zip .
+        run: cd exporter-extension && zip -qr ../chatgpt-exporter-extension.zip . -x 'README.md' '.*' '*/.*'
       - uses: actions/upload-artifact@v4
         with:
           name: chatgpt-exporter-extension
